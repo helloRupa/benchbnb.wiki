@@ -39,3 +39,8 @@ A user may only review a bench once.
 
 **Users**:
 Session token and username must be unique.
+
+# Column Caching
+The benches table manually caches the number of total reviews and the total review score per bench. These values are updated any time a review is submitted. If a review is destroyed (only doable via backend currently), the bench table will be updated via the Review model's before_destroy action.
+
+If users are allowed to edit their review ratings, necessary methods will need to be added either to the model or the controller.
